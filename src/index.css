@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #060910;
+    color: #f1f5f9;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    touch-action: none;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+}
+
+.hud-text-shadow {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.88), 0 0 1px rgba(0, 0, 0, 0.96);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Broadcast obsidian glass panel (compositor-safe: zero backdrop-filter over WebGL) */
+.ic-panel {
+  background: linear-gradient(180deg, rgba(12, 17, 29, 0.9) 0%, rgba(7, 10, 18, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52);
+}
+
+.ic-chamfer {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.ic-chamfer-sm {
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+@keyframes ko-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.48);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hit-pop {
+  0% {
+    transform: scale(1.26) translateY(-3px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawer-in {
+  0% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-ko-stamp {
+  animation: ko-stamp 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hit-pop {
+  animation: hit-pop 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-drawer-in {
+  animation: drawer-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ko-stamp,
+  .animate-hit-pop,
+  .animate-fade-up,
+  .animate-drawer-in {
+    animation: none;
+  }
+}
+
+.touch-btn {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  transition: transform 90ms ease-out, border-color 120ms ease-out, background-color 120ms ease-out;
+}
+
+.touch-btn:active,
+.touch-btn[data-active='true'] {
+  transform: scale(0.93);
+}

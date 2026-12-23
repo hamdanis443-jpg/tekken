@@ -1,0 +1,6 @@
+{
+  "name": "Iron Crown",
+  "description": "A 3D neon-night rooftop fighting game built with Three.js. Play as Zayan against Rook with combos, blocking, sidesteps, story dialogue, and touch controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
